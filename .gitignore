@@ -1,0 +1,22 @@
+# Plane generated
+plane/plane-app/
+plane/setup.sh
+
+# GitLab generated
+gitlab/data/
+gitlab/config/
+gitlab/logs/
+
+# Docker generated
+.env
+*.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
