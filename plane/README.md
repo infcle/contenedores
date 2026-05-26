@@ -10,49 +10,46 @@
 - **GitLab integration** — sync issues + MR automation
 - **GitHub integration** — sync issues + PR automation
 
-## Setup rápido
-
-### Opción 1: Script automático (recomendado)
+## Cómo usarlo
 
 ```bash
-# En Linux/Mac
-./scripts/setup-plane.sh
+# 1. Parado en esta carpeta
+cd contenedores/plane
+
+# 2. Iniciar todos los servicios
+docker compose up -d
+
+# 3. Abrir
+# http://localhost:8080
+
+# 4. Para frenar
+docker compose down
+
+# 5. Ver logs
+docker compose logs -f
 ```
 
-```powershell
-# En Windows PowerShell
-.\scripts\setup-plane.ps1
-```
+## Servicios
 
-### Opción 2: Manual
-
-```bash
-# 1. Descargar setup
-curl -fsSL -o setup.sh https://github.com/makeplane/plane/releases/latest/download/setup.sh
-chmod +x setup.sh
-
-# 2. Ejecutar instalación
-./setup.sh
-# → Seleccionar opción 1 (Install)
-# → Genera plane-app/docker-compose.yml y plane-app/plane.env
-
-# 3. Configurar environment
-# Editar plane-app/plane.env:
-#   LISTEN_HTTP_PORT=8080
-#   WEB_URL=http://localhost:8080
-#   CORS_ALLOWED_ORIGINS=http://localhost:8080
-
-# 4. Iniciar servicios
-./setup.sh
-# → Seleccionar opción 2 (Start)
-
-# 5. Acceder
-# → http://localhost:8080
-```
+| Servicio | Imagen | Rol |
+|----------|--------|-----|
+| `proxy` | makeplane/plane-proxy | Reverse proxy (nginx) |
+| `web` | makeplane/plane-frontend | UI Next.js |
+| `space` | makeplane/plane-space | Espacios públicos |
+| `admin` | makeplane/plane-admin | Admin interface |
+| `api` | makeplane/plane-backend | API Django |
+| `worker` | makeplane/plane-backend | Background tasks |
+| `beat-worker` | makeplane/plane-backend | Scheduler |
+| `migrator` | makeplane/plane-backend | DB migrations (one-shot) |
+| `live` | makeplane/plane-live | Tiempo real (SSE) |
+| `plane-db` | postgres:15.7-alpine | Base de datos |
+| `plane-redis` | valkey:7.2.11-alpine | Cache/queue |
+| `plane-mq` | rabbitmq:3.13.6 | Message queue |
+| `plane-minio` | minio/minio | S3 storage |
 
 ## Post-instalación
 
-1. Crear workspace: `FEL-Bolivia` (Facturación Electrónica Bolivia)
+1. Crear workspace: `FEL-Bolivia`
 2. Crear proyectos:
    - `kbi_billing_ui` — Frontend Angular
    - `kb_billing_api` — Backend Spring Boot

@@ -10,7 +10,7 @@ Próximamente: instancia GitLab Community Edition para:
 ## Stack planeado
 
 | Componente | Imagen | Puerto |
-|------------|--------|--------|
+| ---------- | ------ | ------ |
 | GitLab CE | `gitlab/gitlab-ce:latest` | 8929 (HTTP) |
 | PostgreSQL | (built-in) | — |
 | Redis | (built-in) | — |

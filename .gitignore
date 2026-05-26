@@ -1,15 +1,13 @@
-# Plane generated
-plane/plane-app/
-plane/setup.sh
-
 # GitLab generated
 gitlab/data/
 gitlab/config/
 gitlab/logs/
 
-# Docker generated
-.env
-*.env.local
+# Docker volumes
+plane/pgdata/
+plane/redisdata/
+plane/uploads/
+plane/rabbitmq_data/
 
 # OS
 .DS_Store
