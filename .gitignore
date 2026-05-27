@@ -10,6 +10,10 @@ plane/redisdata/
 plane/uploads/
 plane/rabbitmq_data/
 
+# Plane session (auto-generated)
+plane/.plane-credentials.json
+plane/.plane-session.json
+
 # OS
 .DS_Store
 Thumbs.db
