@@ -308,6 +308,33 @@ function New-PlanePageBatch {
     return $created
 }
 
+function Add-PlaneIssueToCycle {
+    <#
+    .SYNOPSIS
+        Agrega uno o más issues a un ciclo (sprint).
+    .PARAMETER ProjectId
+        UUID del proyecto.
+    .PARAMETER CycleId
+        UUID del ciclo.
+    .PARAMETER IssueIds
+        Array de UUIDs de issues a agregar.
+    #>
+    param($ProjectId, $CycleId, [string[]]$IssueIds)
+    foreach ($id in $IssueIds) {
+        $r = Invoke-PlaneApi -Method POST -Path "/api/workspaces/fel-bolivia/projects/$ProjectId/cycles/$CycleId/cycle-issues/" -Body @{issues=@($id)}
+        if (-not $r) { Write-Warning "  Falló al agregar issue $id al ciclo" }
+    }
+}
+
+function Get-PlaneLabels {
+    <#
+    .SYNOPSIS
+        Obtiene las labels de un proyecto.
+    #>
+    param($ProjectId)
+    Invoke-PlaneApi -Method GET -Path "/api/workspaces/fel-bolivia/projects/$ProjectId/labels/"
+}
+
 # ─── Auto-connect on import ──────────────────────────────────────────────────
 
 $Script:Session = $null
