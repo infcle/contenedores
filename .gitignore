@@ -4,6 +4,7 @@ gitlab/config/
 gitlab/logs/
 
 # Docker volumes
+plane/.env
 plane/pgdata/
 plane/redisdata/
 plane/uploads/
