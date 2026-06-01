@@ -134,6 +134,45 @@ Si comentás `proxy` sin reemplazarlo por otro, los servicios quedan vivos dentr
 de la red Docker, pero no vas a tener un puerto publicado para abrir Plane desde
 el navegador.
 
+## Bridge Plane → GitHub
+
+Este stack puede levantar un bridge interno para sincronizar issues de Plane
+hacia GitHub Issues usando webhooks.
+
+Flujo:
+
+```txt
+Plane webhook -> bridge -> GitHub Issues API
+```
+
+El bridge corre dentro de la red Docker y publica `127.0.0.1:3000` solo para
+health/backfill desde el host. No queda abierto a toda la LAN.
+
+Configurá el webhook de Plane usando la URL interna:
+
+```txt
+http://bridge:3000/webhooks/plane?token=<BRIDGE_SHARED_SECRET>
+```
+
+Variables requeridas en `.env`:
+
+| Variable | Uso |
+| -------- | --- |
+| `BRIDGE_SHARED_SECRET` | Token compartido para aceptar webhooks/backfill |
+| `GITHUB_TOKEN` | Token GitHub con permisos mínimos de Issues |
+| `PLANE_EXTERNAL_URL` | URL pública de Plane para backlinks en GitHub |
+| `PROJECT_MAP` | Mapeo JSON entre proyectos de Plane y repos GitHub |
+
+Ejemplo de `PROJECT_MAP`:
+
+```env
+PROJECT_MAP=[{"planeProjectId":"plane-project-uuid","githubRepo":"owner/repo","planeProjectName":"project-name"}]
+```
+
+> No uses `WEBHOOK_ALLOWED_IPS=*` / `WEBHOOK_ALLOWED_HOSTS=*` salvo para una
+> prueba local y controlada. Si el bridge queda accesible desde la red, cualquier
+> origen podría intentar disparar sincronizaciones.
+
 ## Storage local
 
 Este stack no usa AWS. Usa `plane-minio` como storage local compatible con S3.
