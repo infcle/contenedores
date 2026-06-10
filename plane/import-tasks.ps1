@@ -11,7 +11,7 @@
 param(
     [string]$PlaneUrl = "http://localhost:8080",
     [string]$Email = "infcle@gmail.com",
-    [string]$Password = "PLANE_PASSWORD",
+    [string]$Password = $env:PLANE_PASSWORD,
     [switch]$DryRun
 )
 

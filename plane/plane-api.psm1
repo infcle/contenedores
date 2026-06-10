@@ -39,9 +39,12 @@ function Connect-Plane {
     # Try saved credentials
     $creds = Load-PlaneCredentials
     if (-not $creds) {
+        $email = if ($env:PLANE_EMAIL) { $env:PLANE_EMAIL } else { "infcle@gmail.com" }
+        $password = $env:PLANE_PASSWORD
+        if (-not $password) { throw "PLANE_PASSWORD environment variable is required. Set it in plane/.env or export it." }
         $creds = @{
-            email = "infcle@gmail.com"
-            password = "PLANE_PASSWORD"
+            email = $email
+            password = $password
         }
         Save-PlaneCredentials $creds
     }
